@@ -1,0 +1,32 @@
+[package]
+name = "portfolio"
+version = "0.1.0"
+edition = "2024"
+build = "build/main.rs"
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+leptos_router = "0.8"
+leptos_meta = "0.8"
+console_error_panic_hook = "0.1"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Storage", "Navigator", "Clipboard"] }
+getrandom = { version = "0.4.4", features = ["wasm_js"] }
+rand = { version = "0.10.5" }
+
+[build-dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+
+# The build script's parsing module is also compiled into `cargo test` (see src/main.rs).
+[dev-dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+
+[profile.release]
+opt-level = "s"     # Optimize for small binary size
+lto = true          # Link-time optimization
+codegen-units = 1
+panic = "abort"

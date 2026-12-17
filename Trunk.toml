@@ -1,0 +1,10 @@
+[build]
+target = "index.html"
+dist = "dist"
+public_url = "/"
+
+# Generate dist/<route>/index.html for every page (see build/pages.sh).
+[[hooks]]
+stage = "post_build"
+command = "sh"
+command_arguments = ["build/pages.sh"]
