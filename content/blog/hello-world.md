@@ -3,6 +3,7 @@ title = "Hello, world"
 date = 2026-12-16
 summary = "The first post on the new site, and how posts are written."
 tags = ["meta"]
+draft = true
 +++
 I'm gonna use this as faux-documentation.
 
